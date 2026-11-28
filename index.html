@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" manifest="cache.manifest">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeMATO25 | PS4 Host (9.00 - 13.53)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #182848, #090d16 75%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px;
+    }
+    .header {
+      text-align: center;
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(0, 212, 255, 0.15);
+      border: 1px solid #00d4ff;
+      color: #67e8f9;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 32px; letter-spacing: 1px; color: #ffffff; }
+    h1 span { color: #00d4ff; }
+    .sub { color: #cbd5e1; margin-top: 6px; font-size: 14px; }
+    .status-box {
+      width: 100%;
+      max-width: 780px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    #status { font-size: 16px; font-weight: bold; color: #38bdf8; }
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    #bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #00d4ff, #22c55e);
+      transition: width 0.25s ease;
+    }
+    .grid {
+      width: 100%;
+      max-width: 820px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .fw-btn {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid rgba(0, 212, 255, 0.35);
+      color: #fff;
+      padding: 18px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      text-align: center;
+    }
+    .fw-btn:hover {
+      transform: translateY(-2px);
+      border-color: #00d4ff;
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.25);
+    }
+    .fw-title { font-size: 18px; font-weight: bold; display: block; color: #38bdf8; }
+    .fw-desc { font-size: 12px; color: #cbd5e1; margin-top: 6px; display: block; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .sec-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .sec-btn:hover { border-color: #94a3b8; }
+    .note {
+      max-width: 780px;
+      font-size: 12px;
+      color: #94a3b8;
+      text-align: center;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="badge">OFFLINE CACHE READY • PS4 EXPLOIT HOST</div>
+    <h1>BeMATO<span>25</span> PS4 Host</h1>
+    <p class="sub">Firmware Support: 9.00 up to 13.53 • Host: mstoagha44-jpg.github.io/BeMATO25</p>
+  </div>
+
+  <div class="status-box">
+    <div id="status">Checking offline cache status...</div>
+    <div class="progress-wrap">
+      <div id="bar"></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <button class="fw-btn" onclick="launchFW('9.00', './fw/9.00/index.html')">
+      <span class="fw-title">FW 9.00</span>
+      <span class="fw-desc">WebKit / GoldHEN</span>
+    </button>
+
+    <button class="fw-btn" onclick="launchFW('9.60', './fw/9.60/index.html')">
+      <span class="fw-title">FW 9.60</span>
+      <span class="fw-desc">Exploit &amp; GoldHEN</span>
+    </button>
+
+    <button class="fw-btn" onclick="launchFW('10.00 - 10.01', './fw/10.01/index.html')">
+      <span class="fw-title">FW 10.00 - 10.01</span>
+      <span class="fw-desc">Exploit &amp; GoldHEN</span>
+    </button>
+
+    <button class="fw-btn" onclick="launchFW('11.00', './fw/11.00/index.html')">
+      <span class="fw-title">FW 11.00</span>
+      <span class="fw-desc">Exploit / PPPwn / GoldHEN</span>
+    </button>
+
+    <button class="fw-btn" onclick="launchFW('11.02 - 12.02', './fw/12.02/index.html')">
+      <span class="fw-title">FW 11.02 - 12.02</span>
+      <span class="fw-desc">Payload / Exploit Chain</span>
+    </button>
+
+    <button class="fw-btn" onclick="launchFW('12.50 - 13.53', './fw/13.53/index.html')">
+      <span class="fw-title">FW 12.50 - 13.53</span>
+      <span class="fw-desc">Latest Supported Chain</span>
+    </button>
+  </div>
+
+  <div class="actions">
+    <button class="sec-btn" onclick="runPayload('./payloads/goldhen.bin')">Load GoldHEN (.bin)</button>
+    <button class="sec-btn" onclick="checkConnection()">Check Online / Offline Mode</button>
+  </div>
+
+  <p class="note">
+    Place your exploit folders inside <code>fw/</code> (e.g. <code>fw/9.00/index.html</code>, <code>fw/11.00/index.html</code>, <code>fw/13.53/index.html</code>) and update <code>cache.manifest</code> whenever you add new files.
+  </p>
+
+  <script>
+    const statusEl = document.getElementById("status");
+    const barEl = document.getElementById("bar");
+
+    function setProgress(pct, text) {
+      barEl.style.width = pct + "%";
+      statusEl.textContent = text;
+    }
+
+    function checkConnection() {
+      if (navigator.onLine) {
+        setProgress(100, "Online — You can cache files now, then turn off PS4 internet for offline use.");
+      } else {
+        setProgress(100, "Offline Mode Active — Running locally from PS4 cache.");
+      }
+    }
+
+    function launchFW(fwLabel, targetUrl) {
+      setProgress(100, "Loading " + fwLabel + "...");
+      window.location.href = targetUrl;
+    }
+
+    function runPayload(payloadPath) {
+      setProgress(100, "Sending payload: " + payloadPath);
+      window.location.href = payloadPath;
+    }
+
+    if (window.applicationCache) {
+      const appCache = window.applicationCache;
+
+      appCache.addEventListener("checking", () => {
+        setProgress(15, "Checking for host updates...");
+      }, false);
+
+      appCache.addEventListener("downloading", () => {
+        setProgress(35, "Downloading offline cache files...");
+      }, false);
+
+      appCache.addEventListener("progress", (e) => {
+        if (e.lengthComputable && e.total > 0) {
+          const pct = Math.min(95, Math.round((e.loaded / e.total) * 100));
+          setProgress(pct, "Caching files... " + pct + "%");
+        } else {
+          setProgress(65, "Caching offline files...");
+        }
+      }, false);
+
+      appCache.addEventListener("cached", () => {
+        setProgress(100, "Offline Cache Installed! You can now disconnect internet and use offline.");
+      }, false);
+
+      appCache.addEventListener("updateready", () => {
+        try { appCache.swapCache(); } catch (err) {}
+        setProgress(100, "New cache updated! Reload page for offline use.");
+      }, false);
+
+      appCache.addEventListener("noupdate", () => {
+        checkConnection();
+      }, false);
+
+      appCache.addEventListener("error", () => {
+        checkConnection();
+      }, false);
+    } else {
+      checkConnection();
+    }
+
+    window.addEventListener("load", () => {
+      if (!window.applicationCache || window.applicationCache.status === window.applicationCache.UNCACHED) {
+        checkConnection();
+      }
+    });
+  </script>
+</body>
+</html>
