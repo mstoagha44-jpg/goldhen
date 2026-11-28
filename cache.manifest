@@ -1,8 +1,15 @@
 CACHE MANIFEST
-# BeMATO25 Cache v1.1 - FW 9.00 to 13.53
+# BeMATO25 Cache v1.2 - FW 9.00 to 13.53
 
 CACHE:
 index.html
+fw/12.02/index.html
+fw/12.02/main.js
+fw/12.02/lapse.js
+fw/12.02/psfree.js
+fw/12.02/psfree_lapse_helpers.js
+fw/12.02/cache.html
+fw/12.02/ps4jb.cache
 
 NETWORK:
 *
